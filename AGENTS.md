@@ -70,6 +70,7 @@ Squads, DevCards, precomputed per-story LLM summaries (on-demand article Q&A is 
 - Default to React Server Components in `apps/web`. `'use client'` only for interactivity.
 - Data fetching for pages goes through `apps/web/lib/queries/*`.
 - Ingest is idempotent: upsert posts on `canonicalUrl`; re-running the cron does not duplicate stories.
+- Ingest runs every 6 hours (01:00, 07:00, 13:00, 19:00 UTC) as four daily cron entries in `apps/web/vercel.json`, since each Vercel cron entry runs at most once a day on this plan.
 - Source icons come from each origin (`apple-touch-icon` / `rel=icon` / `favicon.ico`). `GET /api/cron/icons` refreshes them daily.
 
 ## Workflow
