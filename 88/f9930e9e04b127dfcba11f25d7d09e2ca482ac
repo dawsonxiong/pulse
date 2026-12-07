@@ -1,0 +1,21 @@
+AGENTS.md
+  s_94288379f8d259::t_a84174f5e84394 73
+apps/web/vercel.json
+  s_94288379f8d259::t_307254d8f350bd 3-6,11-18
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "88f9930e9e04b127dfcba11f25d7d09e2ca482ac",
+  "prompts": {},
+  "sessions": {
+    "s_94288379f8d259": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "317bf78e-b44f-4899-855b-24ea90ad0763",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Dawson <dawsonxiong@gmail.com>"
+    }
+  }
+}
