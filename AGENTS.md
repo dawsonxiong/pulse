@@ -48,7 +48,7 @@ Inherits the `next16-app` house skill. Only what differs or is pinned here:
 ## Hard rules
 
 - **Never rewrite titles.** API responses and the new-tab UI show the author's original headline. No Clickbait Shield, no yellow warning icons, no paywalled cleanup.
-- **Stories, not posts, are the feed unit.** Clustering is URL canonicalization + title Jaccard (≥ 0.72 and ≥ 2 overlapping tokens within 48 hours). Not pgvector in v1.
+- **Stories, not posts, are the feed unit.** Clustering is URL canonicalization + title Jaccard (≥ 0.72 and ≥ 2 overlapping tokens within 48 hours, ignoring announcement words). Titles whose numbers conflict (parts, versions) never cluster. Not pgvector in v1.
 - **Independent blogs with a real RSS URL are first-class sources.** No Squads-only ghetto.
 - **API routes over server actions.** Zod-validate at every HTTP boundary.
 - **Every public API route goes through `lib/rate-limit.ts`'s `enforce(req, limiter)`.** Routes that call a model use `enforceChat(req)` (per-IP minute/day caps plus a global daily budget). Cron routes additionally require `requireCronSecret(req)`.
